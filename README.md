@@ -1,5 +1,7 @@
 # Cloud Deployment and Server Hardening
 
+[![CI](https://github.com/Whtehat/aws-docker-portfolio-deployment/actions/workflows/ci.yml/badge.svg)](https://github.com/Whtehat/aws-docker-portfolio-deployment/actions/workflows/ci.yml)
+
 A portfolio website deployed on **AWS EC2 Ubuntu** with **Docker** and **Nginx**, secured with SSH key-only access, UFW firewall rules and automatic security updates, and maintained with Bash automation.
 
 ## Live verification
@@ -54,6 +56,7 @@ EC2 Ubuntu Server
 .
 ├── Dockerfile
 ├── compose.yaml
+├── .github/workflows/ci.yml
 ├── .env.example
 ├── README.md
 ├── docs/
@@ -114,6 +117,10 @@ docker compose down
 ```
 
 Change `HTTP_PORT` in `.env` if port 80 is already in use. Never commit a real `.env` file containing secrets.
+
+## Continuous integration
+
+GitHub Actions runs on every push and pull request to `main`. The workflow validates the Bash scripts and Docker Compose configuration, builds and starts the portfolio service, checks the homepage and `/health.txt`, prints container logs on failure, and stops the service afterwards.
 
 ## Automation
 
