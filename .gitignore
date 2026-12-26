@@ -1,0 +1,7 @@
+*.pem
+*.key
+.env
+logs/
+backups/
+*.tar.gz
+.DS_Store
