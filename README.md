@@ -27,7 +27,7 @@ AWS Security Group
 EC2 Ubuntu Server
    |-- UFW firewall
    |-- SSH key-only administration
-   |-- Docker
+   |-- Docker and Docker Compose
          |
          v
       Nginx container
@@ -40,7 +40,7 @@ EC2 Ubuntu Server
 
 - AWS EC2
 - Ubuntu Linux
-- Docker
+- Docker and Docker Compose
 - Nginx
 - Bash
 - Cron
@@ -53,6 +53,8 @@ EC2 Ubuntu Server
 ```text
 .
 ├── Dockerfile
+├── compose.yaml
+├── .env.example
 ├── README.md
 ├── docs/
 │   └── hardening.md
@@ -90,6 +92,28 @@ Expected health response:
 ```text
 OK
 ```
+
+## Run with Docker Compose
+
+Docker Compose defines the service, image, restart policy, environment variables, port mapping and health check in one file.
+
+```bash
+cp .env.example .env
+docker compose config
+docker compose up -d --build
+docker compose ps
+curl -I http://localhost
+curl http://localhost/health.txt
+docker compose logs -f portfolio
+```
+
+Stop the service without deleting the image:
+
+```bash
+docker compose down
+```
+
+Change `HTTP_PORT` in `.env` if port 80 is already in use. Never commit a real `.env` file containing secrets.
 
 ## Automation
 
